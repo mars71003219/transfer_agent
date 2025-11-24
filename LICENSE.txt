@@ -1,0 +1,8 @@
+SatLogAgent License Agreement
+
+Copyright (c) 2024 Satellite Operations
+
+All rights reserved.
+
+This software is proprietary and confidential. Unauthorized copying, distribution,
+or use of this software is strictly prohibited.

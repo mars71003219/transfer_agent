@@ -1,0 +1,11 @@
+{
+  "RT_GROUP_ICON": {
+    "TRAY": {
+      "0000": [
+        "assets/icons/icon_16.png",
+        "assets/icons/icon_32.png",
+        "assets/icons/icon_48.png"
+      ]
+    }
+  }
+}

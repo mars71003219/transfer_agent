@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SatLogAgent - Configuration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin: 25px 0 15px;
+            color: #555;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button.secondary {
+            background: #6c757d;
+        }
+
+        button.danger {
+            background: #dc3545;
+        }
+
+        button.success {
+            background: #28a745;
+        }
+
+        .server-item, .folder-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .item-actions button {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-enabled {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-disabled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #666;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: -2px;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            border: none;
+            padding: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .login-container {
+            max-width: 450px;
+            margin: 100px auto;
+        }
+
+        .info-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .section-divider {
+            border-top: 2px solid #e0e0e0;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="login-screen" class="login-container">
+        <div class="card">
+            <div class="header">
+                <h1>SatLogAgent</h1>
+                <p>Satellite Data Transfer Agent</p>
+            </div>
+            <div id="login-error" class="message error"></div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="admin" value="admin">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Password" value="admin">
+            </div>
+            <button onclick="login()" style="width:100%;">Login</button>
+        </div>
+    </div>
+
+    <div id="main-screen" style="display:none;">
+        <div class="container">
+            <div class="header">
+                <h1>SatLogAgent Configuration</h1>
+                <p>Integrated Operational Protocol System - IOPS</p>
+            </div>
+
+            <div id="main-message" class="message"></div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('servers')">Servers</button>
+                <button class="tab" onclick="switchTab('folders')">Watch Folders</button>
+                <button class="tab" onclick="switchTab('transfer')">Transfer Settings</button>
+                <button class="tab" onclick="switchTab('performance')">Performance</button>
+                <button class="tab" onclick="switchTab('status')">Transfer Status</button>
+            </div>
+
+            <div id="servers-tab" class="tab-content active">
+                <div class="card">
+                    <h2>FTPS/SFTP Servers</h2>
+                    <button onclick="openAddServerModal()" class="success">+ Add Server</button>
+                    <div id="server-list" style="margin-top:20px;"></div>
+                </div>
+            </div>
+
+            <div id="folders-tab" class="tab-content">
+                <div class="card">
+                    <h2>Watch Folders (Client File Paths)</h2>
+                    <button onclick="openAddFolderModal()" class="success">+ Add Folder</button>
+                    <div id="folder-list" style="margin-top:20px;"></div>
+                </div>
+            </div>
+
+            <div id="transfer-tab" class="tab-content">
+                <div class="card">
+                    <h2>Transfer Settings</h2>
+                    <h3>Transfer Mode</h3>
+                    <div class="form-group">
+                        <label>Default Transfer Mode</label>
+                        <select id="transfer-mode">
+                            <option value="realtime">Realtime (Immediate Transfer)</option>
+                            <option value="batch">Batch (Scheduled Transfer)</option>
+                        </select>
+                        <p class="info-text">Realtime: Files are transferred immediately when detected</p>
+                        <p class="info-text">Batch: Files are collected and transferred on schedule</p>
+                    </div>
+
+                    <h3>Retry Settings</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Max Retries</label>
+                            <input type="number" id="max-retries" min="0" max="10" value="3">
+                            <p class="info-text">Number of retry attempts on failure (0-10)</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Retry Interval (seconds)</label>
+                            <input type="number" id="retry-interval" min="10" max="3600" value="60">
+                            <p class="info-text">Wait time between retries (10-3600 seconds)</p>
+                        </div>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="exponential-backoff">
+                        <label for="exponential-backoff">Use Exponential Backoff (doubles wait time each retry)</label>
+                    </div>
+
+                    <h3>Scheduling (for Batch Mode)</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Schedule Type</label>
+                            <select id="schedule-type">
+                                <option value="once">Once (One-time execution)</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="interval">Interval</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Execution Time (for Daily/Weekly)</label>
+                            <input type="text" id="schedule-time" placeholder="HH:MM (e.g., 14:30)">
+                        </div>
+                    </div>
+
+                    <button onclick="saveTransferSettings()" class="success">Save Transfer Settings</button>
+                </div>
+            </div>
+
+            <div id="performance-tab" class="tab-content">
+                <div class="card">
+                    <h2>Performance Settings</h2>
+                    <h3>Worker Configuration</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Max Workers (Parallel Transfers)</label>
+                            <input type="number" id="max-workers" min="1" max="50" value="10">
+                            <p class="info-text">Number of concurrent file transfers (1-50)</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Connection Pool Size (per server)</label>
+                            <input type="number" id="pool-size" min="1" max="20" value="5">
+                            <p class="info-text">Reusable connections per server (1-20)</p>
+                        </div>
+                    </div>
+
+                    <h3>Transfer Optimization</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Chunk Size (MB)</label>
+                            <input type="number" id="chunk-size" min="1" max="100" value="10">
+                            <p class="info-text">Split large files into chunks (1-100 MB)</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Buffer Size (KB)</label>
+                            <input type="number" id="buffer-size" min="32" max="1024" value="128">
+                            <p class="info-text">I/O buffer size (32-1024 KB)</p>
+                        </div>
+                    </div>
+
+                    <h3>Compression</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="enable-compression">
+                        <label for="enable-compression">Enable File Compression (GZIP)</label>
+                    </div>
+                    <div class="form-group">
+                        <label>Compression Level</label>
+                        <select id="compression-level">
+                            <option value="1">1 - Fastest</option>
+                            <option value="3">3 - Fast</option>
+                            <option value="6" selected>6 - Default</option>
+                            <option value="9">9 - Best Compression</option>
+                        </select>
+                        <p class="info-text">Higher levels = better compression but slower</p>
+                    </div>
+
+                    <h3>Data Integrity</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="enable-verification" checked>
+                        <label for="enable-verification">Enable Transfer Verification</label>
+                    </div>
+                    <div class="form-group">
+                        <label>Verification Method</label>
+                        <select id="verification-method">
+                            <option value="size">Size Only (Fastest)</option>
+                            <option value="md5">MD5 Checksum</option>
+                            <option value="sha256">SHA-256 Checksum (Most Secure)</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="enable-dedupe" checked>
+                        <label for="enable-dedupe">Enable Deduplication (Skip duplicate files)</label>
+                    </div>
+
+                    <h3>Bandwidth Control</h3>
+                    <div class="form-group">
+                        <label>Max Bandwidth (Mbps)</label>
+                        <input type="number" id="max-bandwidth" min="0" value="0">
+                        <p class="info-text">0 = Unlimited, >0 = Limit bandwidth usage</p>
+                    </div>
+
+                    <button onclick="savePerformanceSettings()" class="success">Save Performance Settings</button>
+                </div>
+            </div>
+
+            <div id="status-tab" class="tab-content">
+                <div class="card">
+                    <h2>Transfer Status</h2>
+                    <div id="transfer-status-list"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>System Settings</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Web Server Port</label>
+                        <input type="number" id="web-port" min="1024" max="65535" value="8080">
+                    </div>
+                    <div class="form-group">
+                        <label>Log Level</label>
+                        <select id="log-level">
+                            <option value="debug">Debug</option>
+                            <option value="info" selected>Info</option>
+                            <option value="warn">Warn</option>
+                            <option value="error">Error</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="auto-start">
+                    <label for="auto-start">Auto Start on System Boot</label>
+                </div>
+                <button onclick="saveSystemSettings()" class="success">Save System Settings</button>
+                <button onclick="logout()" class="danger" style="margin-left:10px;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="server-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add/Edit Server</h2>
+                <button class="close-btn" onclick="closeServerModal()">&times;</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Server Name</label>
+                    <input type="text" id="modal-server-name" placeholder="e.g., Production Server">
+                </div>
+                <div class="form-group">
+                    <label>Protocol</label>
+                    <select id="modal-server-protocol">
+                        <option value="ftps">FTPS (FTP over SSL/TLS)</option>
+                        <option value="sftp">SFTP (SSH File Transfer)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Host</label>
+                    <input type="text" id="modal-server-host" placeholder="ftp.example.com">
+                </div>
+                <div class="form-group">
+                    <label>Port</label>
+                    <input type="number" id="modal-server-port" value="990">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="modal-server-username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="modal-server-password">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Remote Path (Server Storage Path)</label>
+                <input type="text" id="modal-server-remote-path" placeholder="/uploads" value="/">
+                <p class="info-text">Directory on the server where files will be stored</p>
+            </div>
+            <div class="form-group">
+                <label>Transfer Mode</label>
+                <select id="modal-server-mode">
+                    <option value="passive">Passive (Recommended for firewalls)</option>
+                    <option value="active">Active</option>
+                </select>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="modal-server-enabled" checked>
+                <label for="modal-server-enabled">Enable this server</label>
+            </div>
+            <div style="margin-top:20px;">
+                <button onclick="saveServer()" class="success">Save Server</button>
+                <button onclick="closeServerModal()" class="secondary" style="margin-left:10px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="folder-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add/Edit Watch Folder</h2>
+                <button class="close-btn" onclick="closeFolderModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Folder Path</label>
+                <input type="text" id="modal-folder-path" placeholder="C:\SatelliteData">
+                <p class="info-text">Local directory to monitor for new files</p>
+            </div>
+            <div class="form-group">
+                <label>Debounce Seconds</label>
+                <input type="number" id="modal-folder-debounce" value="30" min="5" max="300">
+                <p class="info-text">Wait time to ensure file is completely written (5-300 seconds)</p>
+            </div>
+            <div class="form-group">
+                <label>File Extensions (comma-separated)</label>
+                <input type="text" id="modal-folder-extensions" placeholder=".log,.dat,.txt" value=".log,.dat,.txt">
+                <p class="info-text">Only watch files with these extensions</p>
+            </div>
+            <div style="margin-top:20px;">
+                <button onclick="saveFolder()" class="success">Save Folder</button>
+                <button onclick="closeFolderModal()" class="secondary" style="margin-left:10px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let authToken = localStorage.getItem('authToken');
+        let config = null;
+        let currentEditIndex = -1;
+
+        if (authToken) {
+            checkAuth();
+        }
+
+        function showMessage(message, type = 'success') {
+            const msgDiv = document.getElementById('main-message');
+            msgDiv.textContent = message;
+            msgDiv.className = 'message ' + type;
+            msgDiv.style.display = 'block';
+            setTimeout(() => {
+                msgDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        function showLoginError(message) {
+            const errorDiv = document.getElementById('login-error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    showMainScreen();
+                } else {
+                    showLoginError('Invalid credentials');
+                }
+            } catch (error) {
+                showLoginError('Connection error: ' + error.message);
+            }
+        }
+
+        async function logout() {
+            authToken = null;
+            localStorage.removeItem('authToken');
+            document.getElementById('login-screen').style.display = 'block';
+            document.getElementById('main-screen').style.display = 'none';
+        }
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/status', {
+                    headers: { 'Authorization': authToken }
+                });
+
+                if (response.ok) {
+                    showMainScreen();
+                } else {
+                    logout();
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+            }
+        }
+
+        function showMainScreen() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-screen').style.display = 'block';
+            loadConfig();
+        }
+
+        async function loadConfig() {
+            try {
+                const response = await fetch('/api/config', {
+                    headers: { 'Authorization': authToken }
+                });
+
+                if (response.ok) {
+                    config = await response.json();
+                    populateConfig();
+                }
+            } catch (error) {
+                console.error('Config load error:', error);
+            }
+        }
+
+        function populateConfig() {
+            if (!config) return;
+
+            // System settings
+            document.getElementById('web-port').value = config.app.web_server_port || 8080;
+            document.getElementById('log-level').value = config.app.log_level || 'info';
+            document.getElementById('auto-start').checked = config.app.auto_start || false;
+
+            // Transfer settings
+            document.getElementById('max-retries').value = config.app.max_retries || 3;
+            document.getElementById('retry-interval').value = config.app.retry_interval_seconds || 60;
+
+            // Performance settings
+            if (config.app.performance) {
+                const perf = config.app.performance;
+                document.getElementById('max-workers').value = perf.max_workers || 10;
+                document.getElementById('pool-size').value = perf.connection_pool_size || 5;
+                document.getElementById('chunk-size').value = perf.chunk_size_mb || 10;
+                document.getElementById('buffer-size').value = perf.buffer_size_kb || 128;
+                document.getElementById('enable-compression').checked = perf.enable_compression || false;
+                document.getElementById('compression-level').value = perf.compression_level || 6;
+                document.getElementById('enable-verification').checked = perf.enable_verification || true;
+                document.getElementById('verification-method').value = perf.verification_method || 'size';
+                document.getElementById('enable-dedupe').checked = perf.enable_dedupe || true;
+                document.getElementById('max-bandwidth').value = perf.max_bandwidth_mbps || 0;
+            }
+
+            renderServerList();
+            renderFolderList();
+        }
+
+        function renderServerList() {
+            const list = document.getElementById('server-list');
+            if (!config || !config.app.servers || config.app.servers.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#999;padding:40px;">No servers configured. Click "Add Server" to get started.</p>';
+                return;
+            }
+
+            let html = '';
+            config.app.servers.forEach((server, index) => {
+                const statusClass = server.enabled ? 'status-enabled' : 'status-disabled';
+                const statusText = server.enabled ? 'Enabled' : 'Disabled';
+                html += `
+                    <div class="server-item">
+                        <div class="item-header">
+                            <div>
+                                <h3 style="margin:0 0 10px 0;">${server.name || 'Unnamed Server'}</h3>
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                            </div>
+                            <div class="item-actions">
+                                <button class="secondary" onclick="editServer(${index})">Edit</button>
+                                <button class="danger" onclick="deleteServer(${index})">Delete</button>
+                            </div>
+                        </div>
+                        <div style="color:#666;font-size:14px;">
+                            <p><strong>Protocol:</strong> ${server.protocol.toUpperCase()}</p>
+                            <p><strong>Host:</strong> ${server.host}:${server.port}</p>
+                            <p><strong>Remote Path:</strong> ${server.remote_path || '/'}</p>
+                            <p><strong>Transfer Mode:</strong> ${server.transfer_mode || 'passive'}</p>
+                            <p><strong>Username:</strong> ${server.username || 'N/A'}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        function renderFolderList() {
+            const list = document.getElementById('folder-list');
+            if (!config || !config.app.watch_folders || config.app.watch_folders.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#999;padding:40px;">No watch folders configured. Click "Add Folder" to get started.</p>';
+                return;
+            }
+
+            let html = '';
+            config.app.watch_folders.forEach((folder, index) => {
+                html += `
+                    <div class="folder-item">
+                        <div class="item-header">
+                            <div>
+                                <h3 style="margin:0 0 10px 0;">${folder.path}</h3>
+                            </div>
+                            <div class="item-actions">
+                                <button class="secondary" onclick="editFolder(${index})">Edit</button>
+                                <button class="danger" onclick="deleteFolder(${index})">Delete</button>
+                            </div>
+                        </div>
+                        <div style="color:#666;font-size:14px;">
+                            <p><strong>Debounce:</strong> ${folder.debounce_seconds} seconds</p>
+                            <p><strong>Extensions:</strong> ${folder.file_extensions ? folder.file_extensions.join(', ') : 'All'}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+
+            if (tab === 'status') {
+                loadTransferStatus();
+            }
+        }
+
+        function openAddServerModal() {
+            currentEditIndex = -1;
+            document.getElementById('modal-server-name').value = '';
+            document.getElementById('modal-server-protocol').value = 'ftps';
+            document.getElementById('modal-server-host').value = '';
+            document.getElementById('modal-server-port').value = '990';
+            document.getElementById('modal-server-username').value = '';
+            document.getElementById('modal-server-password').value = '';
+            document.getElementById('modal-server-remote-path').value = '/';
+            document.getElementById('modal-server-mode').value = 'passive';
+            document.getElementById('modal-server-enabled').checked = true;
+            document.getElementById('server-modal').style.display = 'block';
+        }
+
+        function editServer(index) {
+            currentEditIndex = index;
+            const server = config.app.servers[index];
+            document.getElementById('modal-server-name').value = server.name || '';
+            document.getElementById('modal-server-protocol').value = server.protocol || 'ftps';
+            document.getElementById('modal-server-host').value = server.host || '';
+            document.getElementById('modal-server-port').value = server.port || 990;
+            document.getElementById('modal-server-username').value = server.username || '';
+            document.getElementById('modal-server-password').value = server.password || '';
+            document.getElementById('modal-server-remote-path').value = server.remote_path || '/';
+            document.getElementById('modal-server-mode').value = server.transfer_mode || 'passive';
+            document.getElementById('modal-server-enabled').checked = server.enabled !== false;
+            document.getElementById('server-modal').style.display = 'block';
+        }
+
+        function closeServerModal() {
+            document.getElementById('server-modal').style.display = 'none';
+        }
+
+        function saveServer() {
+            const server = {
+                name: document.getElementById('modal-server-name').value,
+                protocol: document.getElementById('modal-server-protocol').value,
+                host: document.getElementById('modal-server-host').value,
+                port: parseInt(document.getElementById('modal-server-port').value),
+                username: document.getElementById('modal-server-username').value,
+                password: document.getElementById('modal-server-password').value,
+                remote_path: document.getElementById('modal-server-remote-path').value,
+                transfer_mode: document.getElementById('modal-server-mode').value,
+                enabled: document.getElementById('modal-server-enabled').checked
+            };
+
+            if (!config.app.servers) {
+                config.app.servers = [];
+            }
+
+            if (currentEditIndex >= 0) {
+                config.app.servers[currentEditIndex] = server;
+            } else {
+                config.app.servers.push(server);
+            }
+
+            saveConfigToServer();
+            closeServerModal();
+        }
+
+        function deleteServer(index) {
+            if (confirm('Are you sure you want to delete this server?')) {
+                config.app.servers.splice(index, 1);
+                saveConfigToServer();
+            }
+        }
+
+        function openAddFolderModal() {
+            currentEditIndex = -1;
+            document.getElementById('modal-folder-path').value = '';
+            document.getElementById('modal-folder-debounce').value = '30';
+            document.getElementById('modal-folder-extensions').value = '.log,.dat,.txt';
+            document.getElementById('folder-modal').style.display = 'block';
+        }
+
+        function editFolder(index) {
+            currentEditIndex = index;
+            const folder = config.app.watch_folders[index];
+            document.getElementById('modal-folder-path').value = folder.path || '';
+            document.getElementById('modal-folder-debounce').value = folder.debounce_seconds || 30;
+            document.getElementById('modal-folder-extensions').value = folder.file_extensions ? folder.file_extensions.join(',') : '.log,.dat,.txt';
+            document.getElementById('folder-modal').style.display = 'block';
+        }
+
+        function closeFolderModal() {
+            document.getElementById('folder-modal').style.display = 'none';
+        }
+
+        function saveFolder() {
+            const extensions = document.getElementById('modal-folder-extensions').value
+                .split(',')
+                .map(ext => ext.trim())
+                .filter(ext => ext.length > 0);
+
+            const folder = {
+                path: document.getElementById('modal-folder-path').value,
+                debounce_seconds: parseInt(document.getElementById('modal-folder-debounce').value),
+                file_extensions: extensions
+            };
+
+            if (!config.app.watch_folders) {
+                config.app.watch_folders = [];
+            }
+
+            if (currentEditIndex >= 0) {
+                config.app.watch_folders[currentEditIndex] = folder;
+            } else {
+                config.app.watch_folders.push(folder);
+            }
+
+            saveConfigToServer();
+            closeFolderModal();
+        }
+
+        function deleteFolder(index) {
+            if (confirm('Are you sure you want to delete this watch folder?')) {
+                config.app.watch_folders.splice(index, 1);
+                saveConfigToServer();
+            }
+        }
+
+        async function saveTransferSettings() {
+            config.app.max_retries = parseInt(document.getElementById('max-retries').value);
+            config.app.retry_interval_seconds = parseInt(document.getElementById('retry-interval').value);
+            await saveConfigToServer();
+            showMessage('Transfer settings saved successfully');
+        }
+
+        async function savePerformanceSettings() {
+            if (!config.app.performance) {
+                config.app.performance = {};
+            }
+
+            config.app.performance.max_workers = parseInt(document.getElementById('max-workers').value);
+            config.app.performance.connection_pool_size = parseInt(document.getElementById('pool-size').value);
+            config.app.performance.chunk_size_mb = parseInt(document.getElementById('chunk-size').value);
+            config.app.performance.buffer_size_kb = parseInt(document.getElementById('buffer-size').value);
+            config.app.performance.enable_compression = document.getElementById('enable-compression').checked;
+            config.app.performance.compression_level = parseInt(document.getElementById('compression-level').value);
+            config.app.performance.enable_verification = document.getElementById('enable-verification').checked;
+            config.app.performance.verification_method = document.getElementById('verification-method').value;
+            config.app.performance.enable_dedupe = document.getElementById('enable-dedupe').checked;
+            config.app.performance.max_bandwidth_mbps = parseInt(document.getElementById('max-bandwidth').value);
+
+            await saveConfigToServer();
+            showMessage('Performance settings saved successfully. Restart required for some changes to take effect.');
+        }
+
+        async function saveSystemSettings() {
+            config.app.web_server_port = parseInt(document.getElementById('web-port').value);
+            config.app.log_level = document.getElementById('log-level').value;
+            config.app.auto_start = document.getElementById('auto-start').checked;
+            await saveConfigToServer();
+            showMessage('System settings saved successfully. Restart required for port changes.');
+        }
+
+        async function saveConfigToServer() {
+            try {
+                const response = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': authToken
+                    },
+                    body: JSON.stringify(config)
+                });
+
+                if (response.ok) {
+                    renderServerList();
+                    renderFolderList();
+                    showMessage('Configuration saved successfully');
+                } else {
+                    showMessage('Failed to save configuration', 'error');
+                }
+            } catch (error) {
+                showMessage('Connection error: ' + error.message, 'error');
+            }
+        }
+
+        async function loadTransferStatus() {
+            try {
+                const response = await fetch('/api/transfers', {
+                    headers: { 'Authorization': authToken }
+                });
+
+                if (response.ok) {
+                    const transfers = await response.json();
+                    displayTransfers(transfers);
+                }
+            } catch (error) {
+                console.error('Transfer load error:', error);
+            }
+        }
+
+        function displayTransfers(transfers) {
+            const list = document.getElementById('transfer-status-list');
+
+            if (!transfers || Object.keys(transfers).length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#999;padding:40px;">No active transfers</p>';
+                return;
+            }
+
+            let html = '';
+            for (const [key, transfer] of Object.entries(transfers)) {
+                const statusColor = transfer.Status === 'completed' ? '#28a745' :
+                                   transfer.Status === 'failed' ? '#dc3545' : '#ffc107';
+                html += `
+                    <div class="server-item">
+                        <h3>${transfer.FileName}</h3>
+                        <div style="color:#666;font-size:14px;margin-top:10px;">
+                            <p><strong>Server:</strong> ${transfer.Server}</p>
+                            <p><strong>Status:</strong> <span style="color:${statusColor};font-weight:600;">${transfer.Status}</span></p>
+                            ${transfer.Error ? `<p style="color:#dc3545;"><strong>Error:</strong> ${transfer.Error}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            list.innerHTML = html;
+        }
+
+        setInterval(() => {
+            if (document.getElementById('status-tab').classList.contains('active')) {
+                loadTransferStatus();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
